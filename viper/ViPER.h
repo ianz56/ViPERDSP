@@ -40,7 +40,12 @@ public:
     );
     void resetAllEffects();
 
-    void SetSamplingRate(uint32_t rate) { samplingRate = rate; }
+    void SetSamplingRate(uint32_t rate) {
+        samplingRate = rate;
+        for (auto &softwareLimiter : softwareLimiters) {
+            softwareLimiter.SetSamplingRate(rate);
+        }
+    }
     uint32_t GetSamplingRate() const { return samplingRate; }
     uint64_t GetProcessTimeMs() const { return processTimeMs; }
     uint32_t GetConvolverKernelID() { return convolver.GetKernelID(); }

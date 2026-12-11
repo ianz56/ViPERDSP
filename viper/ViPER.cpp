@@ -84,6 +84,7 @@ ViPER::ViPER() :
     this->speakerCorrection.Reset();
 
     for (auto &softwareLimiter : this->softwareLimiters) {
+        softwareLimiter.SetSamplingRate(this->samplingRate);
         softwareLimiter.Reset();
     }
 
@@ -947,6 +948,7 @@ void ViPER::resetAllEffects() {
     this->speakerCorrection.Reset();
 
     for (auto &softwareLimiter : softwareLimiters) {
+        softwareLimiter.SetSamplingRate(this->samplingRate);
         softwareLimiter.Reset();
     }
 }

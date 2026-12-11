@@ -9,14 +9,20 @@ public:
     float Process(float sample);
     void Reset();
     void SetGate(float gate);
+    void SetSamplingRate(uint32_t samplingRate);
+    void SetReleaseTauSec(float releaseTauSec);
 
 private:
+    void UpdateCoeffs();
+
+    uint32_t samplingRate;
+    uint32_t writeIndex;
+
     float gate;
-    float targetGain;
+    float releaseTauSec;
+    float releaseCoeff;
+    float attackCoeff;
     float gainEnvelope;
-    float smoothedGain;
     float arr256[256];
     float arr512[512];
-    uint32_t writeIndex;
-    bool ready;
 };

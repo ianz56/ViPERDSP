@@ -94,7 +94,13 @@ public:
         return convolver_.GetKernelID();
     }
 
-    void SetSamplingRate(const uint32_t rate) { sampling_rate_ = rate; }
+    void SetSamplingRate(const uint32_t rate) {
+        if (rate == 0) return;
+        sampling_rate_ = rate;
+        for (auto &software_limiter : software_limiters_) {
+            software_limiter.SetSamplingRate(rate);
+        }
+    }
 
 private:
     std::atomic<bool> pending_effects_reset_{false};

@@ -3,6 +3,7 @@
 #include "../include/log.h"
 #include "constants.h"
 #include "utils/Crc32.h"
+#include <cstring>
 #include <type_traits>
 
 using namespace viper::params;
@@ -125,6 +126,7 @@ ViPER::ViPER() :
     speaker_correction_.Reset();
 
     for (auto &software_limiter : software_limiters_) {
+        software_limiter.SetSamplingRate(sampling_rate_);
         software_limiter.Reset();
     }
 }
@@ -1228,6 +1230,7 @@ void ViPER::ResetAllEffects() {
     speaker_correction_.Reset();
 
     for (auto &software_limiter : software_limiters_) {
+        software_limiter.SetSamplingRate(sampling_rate_);
         software_limiter.Reset();
     }
 }

@@ -74,8 +74,20 @@ target_include_directories(ViPERDSP PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}
 )
 
-target_compile_options(ViPERDSP PRIVATE -O3 -flto)
+if (MSVC)
+    target_compile_options(ViPERDSP PRIVATE /O2)
+elseif (CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+    target_compile_options(ViPERDSP PRIVATE -O3 -flto -ffat-lto-objects)
+else ()
+    target_compile_options(ViPERDSP PRIVATE -O3 -flto)
+endif ()
 
 if (ANDROID)
     target_link_libraries(ViPERDSP log)
+endif ()
+
+include(CTest)
+option(VIPERDSP_BUILD_TESTS "Build ViPERDSP tests" ON)
+if (VIPERDSP_BUILD_TESTS AND EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tests")
+    add_subdirectory(tests)
 endif ()
